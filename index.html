@@ -257,8 +257,8 @@
     await video.play();
     statusEl.textContent = 'Ready — show your hand to the camera.';
 
-    // Match CSS scaleX(-1) mirror without double-flipping left/right
-    const lmToWorld = (lm) => new THREE.Vector3((lm.x - 0.5) * 6.5, (0.5 - lm.y) * 4.2, -lm.z * 3);
+    // Align 3D coordinates directly with the mirrored selfie canvas
+    const lmToWorld = (lm) => new THREE.Vector3((0.5 - lm.x) * 6.5, (0.5 - lm.y) * 4.2, -lm.z * 3);
     let explodeTarget = 0;
     let explodeCurrent = 0;
 
